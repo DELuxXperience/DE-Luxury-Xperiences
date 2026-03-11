@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DE Luxury Xperiences – Client Survey</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600;700;800&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --gold:   #C9A84C;
+  --gold2:  #EDD06A;
+  --dark:   #070707;
+  --ink:    #0E0E0E;
+  --card:   #111111;
+  --card2:  #181818;
+  --border: rgba(201,168,76,0.2);
+  --dim:    #666;
+  --white:  #F0F0F0;
+  --offwh:  #BBBBBB;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--dark);
+  font-family: 'Barlow', sans-serif;
+  color: var(--white);
+  min-height: 100vh;
+  padding: 0 0 80px;
+}
+
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0;
+  background: radial-gradient(ellipse 70% 40% at 50% 0%, rgba(201,168,76,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.page {
+  position: relative; z-index: 1;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* HEADER */
+.site-header {
+  text-align: center;
+  padding: 44px 0 36px;
+}
+
+.brand-eyebrow {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 6px;
+  color: var(--gold);
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 16px;
+}
+
+.brand-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 52px;
+  letter-spacing: 2px;
+  line-height: 0.9;
+  color: var(--white);
+}
+
+.brand-title span { color: var(--gold); display: block; }
+
+.brand-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--dim);
+  margin-top: 12px;
+}
+
+.header-rule {
+  width: 48px; height: 1px;
+  background: var(--gold);
+  opacity: 0.5;
+  margin: 16px auto 0;
+}
+
+/* PROGRESS */
+.progress-bar-wrap { margin-bottom: 32px; }
+
+.progress-steps {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.progress-step-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: var(--dim);
+  text-transform: uppercase;
+  transition: color 0.3s;
+}
+
+.progress-step-label.is-active { color: var(--gold); }
+.progress-step-label.is-done   { color: var(--gold); opacity: 0.45; }
+
+.progress-track {
+  height: 2px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 2px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--gold2));
+  border-radius: 2px;
+  transition: width 0.45s cubic-bezier(.4,0,.2,1);
+}
+
+/* STEP PANELS */
+.step-panel { display: none; }
+
+.step-panel.active {
+  display: block;
+  animation: fadeUp 0.35s ease both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.step-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.step-counter {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.step-eyebrow-line { flex: 1; height: 1px; background: var(--border); }
+
+.step-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 32px;
+  letter-spacing: 1px;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+
+.step-desc {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 14px;
+  color: var(--dim);
+  margin-bottom: 24px;
+}
+
+/* SECTION DIVIDER */
+.sec-div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0 14px;
+}
+
+.sec-div-text {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 8px;
+  letter-spacing: 3px;
+  color: var(--gold);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.sec-div-line { flex: 1; height: 1px; background: var(--border); }
+
+/* FORM FIELDS */
+.form-grid { display: grid; gap: 12px; }
+.form-grid.col2 { grid-template-columns: 1fr 1fr; }
+.form-grid.col3 { grid-template-columns: 1fr 1fr 1fr; }
+
+.field { display: flex; flex-direction: column; gap: 5px; }
+.field.span2 { grid-column: span 2; }
+
+.field label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+.field input,
+.field select,
+.field textarea {
+  background: var(--card);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-bottom: 1px solid rgba(201,168,76,0.28);
+  color: var(--white);
+  font-family: 'Barlow', sans-serif;
+  font-size: 13px;
+  font-weight: 300;
+  padding: 11px 13px;
+  outline: none;
+  border-radius: 2px;
+  width: 100%;
+  transition: border-color 0.2s, background 0.2s;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--gold);
+  background: var(--card2);
+}
+
+.field input::placeholder,
+.field textarea::placeholder { color: #444; }
+
+.field textarea { resize: vertical; min-height: 80px; }
+
+/* CHOICE CARDS */
+.choices { display: grid; gap: 7px; }
+.choices.col2 { grid-template-columns: 1fr 1fr; }
+.choices.col3 { grid-template-columns: 1fr 1fr 1fr; }
+.choices.col4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+
+.choice {
+  background: var(--card);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-top: 2px solid transparent;
+  padding: 13px 14px 11px;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.18s, border-color 0.18s;
+  position: relative;
+}
+
+.choice:hover {
+  background: var(--card2);
+  border-top-color: rgba(201,168,76,0.35);
+}
+
+.choice.picked {
+  background: rgba(201,168,76,0.07);
+  border-color: rgba(201,168,76,0.3);
+  border-top-color: var(--gold);
+}
+
+.choice-check {
+  position: absolute;
+  top: 8px; right: 9px;
+  width: 15px; height: 15px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.12);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 8px;
+  color: transparent;
+  transition: all 0.18s;
+}
+
+.choice.picked .choice-check {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #000;
+}
+
+.choice-icon { font-size: 20px; display: block; margin-bottom: 5px; }
+
+.choice-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.2;
+}
+
+.choice-hint {
+  font-size: 10px;
+  color: var(--dim);
+  font-weight: 300;
+  margin-top: 2px;
+  line-height: 1.3;
+}
+
+/* COLOR SWATCHES */
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 4px 0;
+}
+
+.swatch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.swatch-circle {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  transition: all 0.18s;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px;
+  color: transparent;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+}
+
+.swatch.picked .swatch-circle {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(201,168,76,0.2);
+  color: rgba(255,255,255,0.9);
+}
+
+.swatch-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 8px;
+  letter-spacing: 1px;
+  color: var(--dim);
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.swatch.picked .swatch-label { color: var(--gold); }
+
+/* RANGE SLIDER */
+.range-block { padding: 4px 0; }
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%; height: 2px;
+  background: rgba(255,255,255,0.08);
+  border: none; outline: none; padding: 0;
+  cursor: pointer;
+  border-radius: 2px;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 2px solid var(--dark);
+  box-shadow: 0 0 0 2px rgba(201,168,76,0.3);
+  cursor: pointer;
+}
+
+.range-ends {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+}
+
+.range-end { font-size: 9px; color: var(--dim); letter-spacing: 1px; }
+
+.range-current { text-align: center; margin-top: 8px; }
+
+.range-val {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 26px;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.range-val-sub {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--dim);
+  display: block;
+  margin-top: 2px;
+}
+
+/* NAV BUTTONS */
+.nav-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.btn-back {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--dim);
+  background: none;
+  border: 1px solid rgba(255,255,255,0.07);
+  padding: 12px 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.btn-back:hover { color: var(--gold); border-color: var(--gold); }
+
+.btn-next {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  background: var(--gold);
+  color: #000;
+  border: none;
+  padding: 14px 36px;
+  cursor: pointer;
+  flex: 1;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+.btn-next:hover {
+  background: var(--gold2);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(201,168,76,0.22);
+}
+
+.btn-submit {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  background: var(--gold);
+  color: #000;
+  border: none;
+  padding: 16px;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 8px;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.btn-submit:hover {
+  background: var(--gold2);
+  box-shadow: 0 8px 28px rgba(201,168,76,0.28);
+}
+
+/* THANK YOU */
+.thankyou-panel {
+  display: none;
+  text-align: center;
+  padding: 60px 20px 40px;
+  animation: fadeUp 0.5s ease both;
+}
+
+.thankyou-panel.active { display: block; }
+
+.ty-car { font-size: 56px; display: block; margin-bottom: 20px; }
+
+.ty-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 50px;
+  color: var(--gold);
+  letter-spacing: 3px;
+}
+
+.ty-rule {
+  width: 48px; height: 1px;
+  background: var(--gold); opacity: 0.45;
+  margin: 18px auto;
+}
+
+.ty-msg {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 18px;
+  font-weight: 300;
+  color: var(--offwh);
+  line-height: 1.65;
+  margin-bottom: 24px;
+}
+
+.ty-contact {
+  font-size: 11px;
+  color: var(--dim);
+  line-height: 2;
+  letter-spacing: 0.5px;
+}
+
+/* FOOTER */
+.site-footer {
+  text-align: center;
+  border-top: 1px solid var(--border);
+  padding: 24px 0 0;
+  margin-top: 52px;
+}
+
+.footer-brand {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 13px;
+  letter-spacing: 5px;
+  color: var(--gold);
+}
+
+.footer-info {
+  font-size: 9px;
+  color: var(--dim);
+  margin-top: 5px;
+  letter-spacing: 1px;
+}
+
+@media (max-width: 560px) {
+  .form-grid.col2,
+  .form-grid.col3  { grid-template-columns: 1fr; }
+  .choices.col3,
+  .choices.col4    { grid-template-columns: 1fr 1fr; }
+  .field.span2     { grid-column: span 1; }
+  .brand-title     { font-size: 38px; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="site-header">
+    <span class="brand-eyebrow">DE Luxury Xperiences</span>
+    <h1 class="brand-title">Client Interest<span>Survey</span></h1>
+    <p class="brand-sub">Help us craft the perfect luxury experience for you.</p>
+    <div class="header-rule"></div>
+  </header>
+
+  <div class="progress-bar-wrap" id="progress-wrap">
+    <div class="progress-steps">
+      <span class="progress-step-label is-active" id="lbl-1">Contact</span>
+      <span class="progress-step-label" id="lbl-2">About You</span>
+      <span class="progress-step-label" id="lbl-3">Experience</span>
+      <span class="progress-step-label" id="lbl-4">Dream Car</span>
+      <span class="progress-step-label" id="lbl-5">The Shoot</span>
+      <span class="progress-step-label" id="lbl-6">Final Details</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill" style="width:16.66%"></div>
+    </div>
+  </div>
+
+  <!-- STEP 1 -->
+  <div class="step-panel active" id="step-1">
+    <div class="step-eyebrow">
+      <span class="step-counter">01 / 06</span>
+      <div class="step-eyebrow-line"></div>
+    </div>
+    <h2 class="step-title">Contact Information</h2>
+    <p class="step-desc">Let's start with the basics so we can reach you.</p>
+
+    <div class="form-grid col2">
+      <div class="field"><label>First Name</label><input type="text" placeholder="First name"></div>
+      <div class="field"><label>Last Name</label><input type="text" placeholder="Last name"></div>
+      <div class="field"><label>Email Address</label><input type="email" placeholder="your@email.com"></div>
+      <div class="field"><label>Phone Number</label><input type="tel" placeholder="(407) 000-0000"></div>
+      <div class="field"><label>City</label><input type="text" placeholder="e.g. Orlando, FL"></div>
+      <div class="field"><label>Instagram Handle</label><input type="text" placeholder="@yourhandle"></div>
+    </div>
+
+    <div class="sec-div">
+      <div class="sec-div-line"></div>
+      <span class="sec-div-text">How did you hear about us?</span>
+      <div class="sec-div-line"></div>
+    </div>
+
+    <div class="choices col2">
+      <div class="choice" data-group="ref" onclick="pickOne(this)"><span class="choice-check">✓</span><div class="choice-name">Instagram</div><div class="choice-hint">Found us on social media</div></div>
+      <div class="choice" data-group="ref" onclick="pickOne(this)"><span class="choice-check">✓</span><div class="choice-name">Photographer Referral</div><div class="choice-hint">My photographer told me</div></div>
+      <div class="choice" data-group="ref" onclick="pickOne(this)"><span class="choice-check">✓</span><div class="choice-name">Word of Mouth</div><div class="choice-hint">A friend or colleague</div></div>
+      <div class="choice" data-group="ref" onclick="pickOne(this)"><span class="choice-check">✓</span><div class="choice-name">Other</div><div class="choice-hint">Google, event, etc.</div></div>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn-next" onclick="goStep(2)">Continue &#8594;</button>
+    </div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="step-panel" id="step-2">
+    <div class="step-eyebrow">
+      <span class="step-counter">02 / 06</span>
+      <div class="step-eyebrow-line"></div>
+    </div>
+    <h2 class="step-title">About You</h2>
+    <p class="step-desc">A little background helps us personalize your experience.</p>
+
+    <div class="form-grid col2">
+      <div class="field"><label>Age</label><input type="number" placeholder="Your age" min="18" max="99"></div>
+      <div class="field"><label>Occupation</label><input type="text" placeholder="e.g. Entrepreneur, Artist..."></div>
+    </div>
+
+    <div class="sec-div">
+      <div class="sec-div-line"></div>
+      <span class="sec-div-text">What best describes you?</span>
+      <div class="sec-div-line"></div>
+    </div>
+
+    <div class="choices col2">
+      <div class="choice" data-group="persona" onclick="pickOne(this)"><span class="choice-check">✓</span><span class="choice-icon">🎯</span><div class="choice-name">Content Creator</div><div class="choice-hint">Influencer, YouTuber, social media</div></div>
+      <div class="choice" data-group="persona" onclick="pickOne(this)"><span class="choice-check">✓</span><span class="choice-icon">💼</span><div class="choice-name">Entrepreneur / CEO</div><div class="choice-hint">Business owner, executive</div></div>
+      <div class="choice" data-group="persona" onclick="pickOne(this)"><span class="choice-check">✓</span><span class="choice-icon">🎵</span><div class="choice-name">Artist / Musician</div><div class="choice-hint">Music, entertainment industry</div></div>
+      <div class="choice" data-group="persona" onclick="pickOne(this)"><span class="choice-check">✓</span><span class="choice-icon">📸</span><div class="choice-name">Photographer / Videographer</div><div class="choice-hint">Creative professional</div></div>
+      <div class="choice" data-group="persona" onclick="pickOne(this)"><span class="choice-check">✓</span><span class="choice-icon">💍</span><div class="choice-name">Bride / Groom</div><div class="choice-hint">Planning a wedding or event</div></div>
+      <div class="choice" data-group="persona" onclick="pickOne(this)"><span class="choice-check">✓</span><span class="choice-icon">🏎️</span><div class="choice-name">Car Enthusiast</div><div class="choice-hint">Passion for exotic vehicles</div></div>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn-back" onclick="goStep(1)">&#8592; Back</button>
+      <button class="btn-next" onclick="goStep(3)">Continue &#8594;</button>
+    </div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="step-panel" id="step-3">
+    <div class="step-eyebrow">
+      <span class="step-counter">03 / 06</span>
+      <div class="step-eyebrow-line"></div>
+    </div>
+    <h2 class="step-title">Driving Experience</h2>
+    <p class="step-desc">Tell us about your history with exotic and luxury vehicles.</p>
+
+    <div class="sec-div">
+      <div class="sec-div-line"></div>
+      <span class="sec-div-text">Have you driven an exotic car before?</span>
+      <div class="sec-div-line"></div>
+    </div>
+
+    <div class="choices col2">
+      <div class="choice" data-group="driven" onclick="pickOne(this)"><span class="choice-check">✓</span><span class="choice-icon">🚫</span><div class="choice-name">Never</div><div class="choice-hint">This would be my first time</div></div>
+      <div class="choice" data-group="driven" onclick="pickOne(this)"><span class="choice-check">✓</span><span class="choice-icon">🌱</span><div class="choice-name">Once or Twice</div><div class="choice-hint">Limited experience</div></div>
+      <div class="choice" data-group="driven" onclick="pickOne(this)"><span class="choice-check">✓</span><span class="choice-icon">🔑</span><div class="choice-name">A Few Times</div><div class="choice-hint">Some familiarity with exotics</div></div>
+      <div class="choice" data-group="driven" onclick="pickOne(this)"><span class="choice-check">✓</span><span class="choice-icon">🏎️</span><div class="choice-name">I Own One</div><div class="choice-hint">Current or previous owner</div></div>
+    </div>
+
+    <div class="sec-div">
+      <div class="sec-div-line"></div>
+      <span class="sec-div-text">Which brands have you experienced? (select all)</span>
+      <div class="sec-div-line"></div>
+    </div>
+
+    <div class="choices col3">
+      <div class="choice multi" onclick="pickMany(this)"><span class="choice-check">✓</span><div class="choice-name">Lamborghini</div></div>
+      <div class="choice multi" onclick="pickMany(this)"><span class="choice-check">✓</span><div class="choice-name">Ferrari</div></div>
+      <div class="choice multi" onclick="pickMany(this)"><span class="choice-check">✓</span><div class="choice-name">McLaren</div></div>
+      <div class="choice multi" onclick="pickMany(this)"><span class="choice-check">✓</span><div class="choice-name">Rolls Royce</div></div>
+      <div class="choice multi" onclick="pickMany(this)"><span class="choice-check">✓</span><div class="choice-name">Bentley</div></div>
+      <div class="choice multi" onclick="pickMany(this)"><span class="choice-check">✓</span><div class="choice-name">Porsche</div></div>
+      <div class="choice multi" onclick="pickMany(this)"><span class="choice-check">✓</span><div class="choice-name">Aston Martin</div></div>
+      <div class="choice multi" onclick="pickMany(this)"><span class="choice-check">✓</span><div class="choice-name">Bugatti / Koenigsegg</div></div>
+      <div class="choice multi" onclick="pickMany(this)"><span class="choice-check">✓</span><div class="choice-name">None Yet</div></div>
+    </div>
+
+    <div class="sec-div">
+      <div class="sec-div-line"></div>
+      <span class="sec-div-text">Comfort level behind the wheel</span>
+      <div class="sec-div-line"></div>
+    </div>
+
+    <div class="range-block">
+      <input type="range" id="comfort-range" min="1" max="5" value="3" oninput="updateComfort(this.value)">
+      <div class="range-ends">
+        <span class="range-end">Beginner</span>
+        <span class="range-end">Expert</span>
+      </div>
+      <div class="range-current">
+        <div class="range-val" id="comfort-val">Comfortable Driver</div>
+        <span class="range-val-sub">Comfort Level</span>
+      </div>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn-back" onclick="goStep(2)">&#8592; Back</button>
+      <button class="btn-next" onclick="goStep(4)">Continue &#8594;</button>
+    </div>
+  </div>
+
+  <!-- STEP 4 -->
+  <div class="step-panel" id="step-4">
+    <div class="step-eyebrow">
+      <span class="step-counter">04 / 06</span>
+      <div class="step-eyebrow-line"></div>
+    </div>
+    <h2 class="step-title">Your Dream Car</h2>
+    <p class="step-desc">Which make makes your heart race? Select your top choice.</p>
+
+    <div class="choices col2">
+      <div class="choice" data-group="dreamcar" onclick="pickOne(this)"><span class="choice-check">✓</span><span class="choice-icon">🟡</span><div class="choice-name">McLaren</div><div class="choice-hint">British supercar manufacturer</div></div>
+      <div class="choice" data-group="dreamcar" onclick="pickOne(this)"><span class="choice-check">✓</span><span class="choice-icon">🔴</span><div class="choice-name">Ferrari</div><div class="choice-hint">Italian thoroughbred</div></div>
+      <div class="choice" data-group="dreamcar" onclick="pickOne(this)"><span class="choice-check">✓</span><span class="choice-icon">🐂</span><div class="choice-name">Lamborghini</div><div class="choice-hint">The raging bull</div></div>
+      <div class="choice" data-group="dreamcar" onclick="pickOne(this)"><span class="choice-check">✓</span><span class="choice-icon">👑</span><div class="choice-name">Rolls Royce</div><div class="choice-hint">Spirit of Ecstasy</div></div>
+      <div class="choice" data-group="dreamcar" onclick="pickOne(this)"><span class="choice-check">✓</span><span class="choice-icon">🇬🇧</span><div class="choice-name">Bentley</div><div class="choice-hint">British grand touring luxury</div></div>
+      <div class="choice" data-group="dreamcar" onclick="pickOne(this)"><span class="choice-check">✓</span><span class="choice-icon">🏁</span><div class="choice-name">Porsche</div><div class="choice-hint">Iconic performance engineering</div></div>
+      <div class="choice" data-group="dreamcar" onclick="pickOne(this)"><span class="choice-check">✓</span><span class="choice-icon">🎯</span><div class="choice-name">Surprise Me</div><div class="choice-hint">Let DE Luxury choose for me</div></div>
+    </div>
+
+    <div class="sec-div">
+      <div class="sec-div-line"></div>
+      <span class="sec-div-text">Favorite car color</span>
+      <div class="sec-div-line"></div>
+    </div>
+
+    <div class="swatches">
+      <div class="swatch" onclick="pickColor(this)"><div class="swatch-circle" style="background:#1A1A1A;border:1px solid #444;">&#10003;</div><span class="swatch-label">Matte Black</span></div>
+      <div class="swatch" onclick="pickColor(this)"><div class="swatch-circle" style="background:#F0F0F0;border:1px solid #555;color:#000!important;">&#10003;</div><span class="swatch-label">Pearl White</span></div>
+      <div class="swatch" onclick="pickColor(this)"><div class="swatch-circle" style="background:#C9A84C;">&#10003;</div><span class="swatch-label">Gold</span></div>
+      <div class="swatch" onclick="pickColor(this)"><div class="swatch-circle" style="background:#C0392B;">&#10003;</div><span class="swatch-label">Rosso Red</span></div>
+      <div class="swatch" onclick="pickColor(this)"><div class="swatch-circle" style="background:#1A3A6B;">&#10003;</div><span class="swatch-label">Blu Cepheus</span></div>
+      <div class="swatch" onclick="pickColor(this)"><div class="swatch-circle" style="background:#27AE60;">&#10003;</div><span class="swatch-label">Verde Green</span></div>
+      <div class="swatch" onclick="pickColor(this)"><div class="swatch-circle" style="background:#E67E22;">&#10003;</div><span class="swatch-label">Orange</span></div>
+      <div class="swatch" onclick="pickColor(this)"><div class="swatch-circle" style="background:#8E44AD;">&#10003;</div><span class="swatch-label">Purple</span></div>
+      <div class="swatch" onclick="pickColor(this)"><div class="swatch-circle" style="background:#95A5A6;">&#10003;</div><span class="swatch-label">Silver</span></div>
+      <div class="swatch" onclick="pickColor(this)"><div class="swatch-circle" style="background:conic-gradient(#C0392B,#C9A84C,#27AE60,#1A3A6B,#C0392B);">&#10003;</div><span class="swatch-label">Surprise Me</span></div>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn-back" onclick="goStep(3)">&#8592; Back</button>
+      <button class="btn-next" onclick="goStep(5)">Continue &#8594;</button>
+    </div>
+  </div>
+
+  <!-- STEP 5 -->
+  <div class="step-panel" id="step-5">
+    <div class="step-eyebrow">
+      <span class="step-counter">05 / 06</span>
+      <div class="step-eyebrow-line"></div>
+    </div>
+    <h2 class="step-title">The Shoot</h2>
+    <p class="step-desc">What kind of experience are you envisioning?</p>
+
+    <div class="sec-div">
+      <div class="sec-div-line"></div>
+      <span class="sec-div-text">Type of experience (select all that apply)</span>
+      <div class="sec-div-line"></div>
+    </div>
+
+    <div class="choices col2">
+      <div class="choice multi" onclick="pickMany(this)"><span class="choice-check">✓</span><span class="choice-icon">📸</span><div class="choice-name">Photo Shoot</div><div class="choice-hint">Static &amp; editorial photography</div></div>
+      <div class="choice multi" onclick="pickMany(this)"><span class="choice-check">✓</span><span class="choice-icon">🎬</span><div class="choice-name">Video / Cinematic</div><div class="choice-hint">Rolling shots, cinematic content</div></div>
+      <div class="choice multi" onclick="pickMany(this)"><span class="choice-check">✓</span><span class="choice-icon">💍</span><div class="choice-name">Wedding / Event</div><div class="choice-hint">Grand entrance or ceremony</div></div>
+      <div class="choice multi" onclick="pickMany(this)"><span class="choice-check">✓</span><span class="choice-icon">🎵</span><div class="choice-name">Music Video</div><div class="choice-hint">Artist &amp; label productions</div></div>
+      <div class="choice multi" onclick="pickMany(this)"><span class="choice-check">✓</span><span class="choice-icon">📱</span><div class="choice-name">Social Media Content</div><div class="choice-hint">Reels, TikTok, YouTube</div></div>
+      <div class="choice multi" onclick="pickMany(this)"><span class="choice-check">✓</span><span class="choice-icon">🏢</span><div class="choice-name">Brand / Marketing</div><div class="choice-hint">Commercial campaigns, ads</div></div>
+    </div>
+
+    <div class="sec-div">
+      <div class="sec-div-line"></div>
+      <span class="sec-div-text">Preferred location vibe</span>
+      <div class="sec-div-line"></div>
+    </div>
+
+    <div class="choices col2">
+      <div class="choice" data-group="loc" onclick="pickOne(this)"><span class="choice-check">✓</span><span class="choice-icon">🌃</span><div class="choice-name">City / Urban</div><div class="choice-hint">Downtown, rooftops, architecture</div></div>
+      <div class="choice" data-group="loc" onclick="pickOne(this)"><span class="choice-check">✓</span><span class="choice-icon">🛣️</span><div class="choice-name">Open Road</div><div class="choice-hint">Speed shots, scenic drives</div></div>
+      <div class="choice" data-group="loc" onclick="pickOne(this)"><span class="choice-check">✓</span><span class="choice-icon">🌅</span><div class="choice-name">Luxury Estate / Venue</div><div class="choice-hint">Private property, mansions</div></div>
+      <div class="choice" data-group="loc" onclick="pickOne(this)"><span class="choice-check">✓</span><span class="choice-icon">🎆</span><div class="choice-name">Night Shoot</div><div class="choice-hint">Dramatic low-light aesthetics</div></div>
+    </div>
+
+    <div class="sec-div">
+      <div class="sec-div-line"></div>
+      <span class="sec-div-text">When are you looking to book?</span>
+      <div class="sec-div-line"></div>
+    </div>
+
+    <div class="choices col4">
+      <div class="choice" data-group="timeline" onclick="pickOne(this)"><span class="choice-check">✓</span><div class="choice-name">ASAP</div><div class="choice-hint">Within 2 weeks</div></div>
+      <div class="choice" data-group="timeline" onclick="pickOne(this)"><span class="choice-check">✓</span><div class="choice-name">1 Month</div><div class="choice-hint">Next 30 days</div></div>
+      <div class="choice" data-group="timeline" onclick="pickOne(this)"><span class="choice-check">✓</span><div class="choice-name">2–3 Months</div><div class="choice-hint">Planning ahead</div></div>
+      <div class="choice" data-group="timeline" onclick="pickOne(this)"><span class="choice-check">✓</span><div class="choice-name">Flexible</div><div class="choice-hint">No rush</div></div>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn-back" onclick="goStep(4)">&#8592; Back</button>
+      <button class="btn-next" onclick="goStep(6)">Continue &#8594;</button>
+    </div>
+  </div>
+
+  <!-- STEP 6 -->
+  <div class="step-panel" id="step-6">
+    <div class="step-eyebrow">
+      <span class="step-counter">06 / 06</span>
+      <div class="step-eyebrow-line"></div>
+    </div>
+    <h2 class="step-title">Final Details</h2>
+    <p class="step-desc">Last few questions so we can deliver the perfect experience.</p>
+
+    <div class="sec-div">
+      <div class="sec-div-line"></div>
+      <span class="sec-div-text">Budget range per booking</span>
+      <div class="sec-div-line"></div>
+    </div>
+
+    <div class="choices col2">
+      <div class="choice" data-group="budget" onclick="pickOne(this)"><span class="choice-check">✓</span><div class="choice-name">$400 – $700</div><div class="choice-hint">Entry tier experience</div></div>
+      <div class="choice" data-group="budget" onclick="pickOne(this)"><span class="choice-check">✓</span><div class="choice-name">$700 – $1,200</div><div class="choice-hint">Mid-tier supercar</div></div>
+      <div class="choice" data-group="budget" onclick="pickOne(this)"><span class="choice-check">✓</span><div class="choice-name">$1,200 – $2,500</div><div class="choice-hint">Premium experience</div></div>
+      <div class="choice" data-group="budget" onclick="pickOne(this)"><span class="choice-check">✓</span><div class="choice-name">$2,500+</div><div class="choice-hint">Ultra-luxury, no limits</div></div>
+    </div>
+
+    <div class="sec-div">
+      <div class="sec-div-line"></div>
+      <span class="sec-div-text">Add-ons you're interested in (select all)</span>
+      <div class="sec-div-line"></div>
+    </div>
+
+    <div class="choices col2">
+      <div class="choice multi" onclick="pickMany(this)"><span class="choice-check">✓</span><div class="choice-name">🚁 Drone Footage</div><div class="choice-hint">Aerial cinematic shots</div></div>
+      <div class="choice multi" onclick="pickMany(this)"><span class="choice-check">✓</span><div class="choice-name">🌙 Night Shoot Upgrade</div><div class="choice-hint">Dramatic low-light setup</div></div>
+      <div class="choice multi" onclick="pickMany(this)"><span class="choice-check">✓</span><div class="choice-name">⏱️ Extended Time</div><div class="choice-hint">Additional hour of access</div></div>
+      <div class="choice multi" onclick="pickMany(this)"><span class="choice-check">✓</span><div class="choice-name">📍 Multi-Location</div><div class="choice-hint">Multiple shoot spots</div></div>
+      <div class="choice multi" onclick="pickMany(this)"><span class="choice-check">✓</span><div class="choice-name">🧑‍✈️ Luxury Driver</div><div class="choice-hint">Professional driver appearance</div></div>
+      <div class="choice multi" onclick="pickMany(this)"><span class="choice-check">✓</span><div class="choice-name">✨ Full Package</div><div class="choice-hint">All of the above</div></div>
+    </div>
+
+    <div class="sec-div">
+      <div class="sec-div-line"></div>
+      <span class="sec-div-text">Preferred contact method</span>
+      <div class="sec-div-line"></div>
+    </div>
+
+    <div class="choices col3">
+      <div class="choice" data-group="contact" onclick="pickOne(this)"><span class="choice-check">✓</span><div class="choice-name">📞 Phone Call</div></div>
+      <div class="choice" data-group="contact" onclick="pickOne(this)"><span class="choice-check">✓</span><div class="choice-name">💬 Text / SMS</div></div>
+      <div class="choice" data-group="contact" onclick="pickOne(this)"><span class="choice-check">✓</span><div class="choice-name">📩 Instagram DM</div></div>
+    </div>
+
+    <div class="sec-div">
+      <div class="sec-div-line"></div>
+      <span class="sec-div-text">Anything else?</span>
+      <div class="sec-div-line"></div>
+    </div>
+
+    <div class="form-grid">
+      <div class="field">
+        <label>Notes / Special Requests</label>
+        <textarea placeholder="Vision, special requests, event details, questions..."></textarea>
+      </div>
+    </div>
+
+    <div class="nav-row" style="flex-direction:column;gap:10px;">
+      <button class="btn-submit" onclick="submitSurvey()">Submit My Survey ✦</button>
+      <button class="btn-back" style="border:none;width:auto;align-self:center;" onclick="goStep(5)">&#8592; Go Back</button>
+    </div>
+  </div>
+
+  <!-- THANK YOU -->
+  <div class="thankyou-panel" id="thankyou">
+    <span class="ty-car">🏎️</span>
+    <div class="ty-title">You're On The List.</div>
+    <div class="ty-rule"></div>
+    <p class="ty-msg">
+      Thank you for your interest in DE Luxury Xperiences.<br>
+      We'll be in touch within <strong style="color:var(--gold2)">24–48 hours</strong><br>
+      to start building your dream shoot.
+    </p>
+    <p class="ty-contact">
+      info@davis-empire.com<br>
+      @DELuxuryXperiences<br><br>
+      <span style="font-size:9px;letter-spacing:2px;color:#333;">ORLANDO · WINTER PARK · WINDERMERE · LAKE NONA · APOPKA</span>
+    </p>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-brand">DE Luxury Xperiences</div>
+    <p class="footer-info">info@davis-empire.com &nbsp;·&nbsp; @DELuxuryXperiences &nbsp;·&nbsp; Central Florida</p>
+  </footer>
+
+</div>
+
+<script>
+var currentStep = 1;
+
+function goStep(n) {
+  var cur = document.getElementById('step-' + currentStep);
+  if (cur) cur.classList.remove('active');
+  currentStep = n;
+  var next = document.getElementById('step-' + currentStep);
+  if (next) next.classList.add('active');
+  updateProgress();
+  window.scrollTo(0, 0);
+}
+
+function updateProgress() {
+  var pct = (currentStep / 6) * 100;
+  document.getElementById('progress-fill').style.width = pct + '%';
+  for (var i = 1; i <= 6; i++) {
+    var lbl = document.getElementById('lbl-' + i);
+    if (!lbl) continue;
+    lbl.className = 'progress-step-label';
+    if (i === currentStep) lbl.classList.add('is-active');
+    else if (i < currentStep) lbl.classList.add('is-done');
+  }
+}
+
+function pickOne(card) {
+  var group = card.getAttribute('data-group');
+  var all = document.querySelectorAll('[data-group="' + group + '"]');
+  for (var i = 0; i < all.length; i++) all[i].classList.remove('picked');
+  card.classList.add('picked');
+}
+
+function pickMany(card) {
+  card.classList.toggle('picked');
+}
+
+function pickColor(swatch) {
+  var all = document.querySelectorAll('.swatch');
+  for (var i = 0; i < all.length; i++) all[i].classList.remove('picked');
+  swatch.classList.add('picked');
+}
+
+var comfortLabels = ['Complete Beginner', 'Learning the Ropes', 'Comfortable Driver', 'Experienced Driver', 'Expert / Track Veteran'];
+function updateComfort(val) {
+  document.getElementById('comfort-val').textContent = comfortLabels[val - 1];
+}
+
+function submitSurvey() {
+  var lastStep = document.getElementById('step-' + currentStep);
+  if (lastStep) lastStep.classList.remove('active');
+  document.getElementById('progress-wrap').style.display = 'none';
+  document.getElementById('thankyou').classList.add('active');
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
