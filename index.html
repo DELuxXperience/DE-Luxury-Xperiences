@@ -1,33 +1,33 @@
-<form action="https://script.google.com/macros/s/AKfycbxD2XjDTIX3iln9gbGao2RGebp0uL261jrYyK6fzVzn8lzMnOxGOQndCjplpIFyVlVv/exec" method="post">
-    <input type="text" name="firstName" placeholder="First Name" required>
-    <input type="text" name="lastName" placeholder="Last Name" required>
-    <input type="email" name="email" placeholder="Email" required>
-    <input type="tel" name="phone" placeholder="Phone" required>
-    <input type="text" name="city" placeholder="City" required>
-    <input type="text" name="instagram" placeholder="Instagram Handle" required>
-    <input type="text" name="referral" placeholder="Referral Source" required>
-    <input type="number" name="age" placeholder="Age" required>
-    <input type="text" name="occupation" placeholder="Occupation" required>
-    <input type="text" name="persona" placeholder="Persona" required>
-    <input type="text" name="driven" placeholder="Driven" required>
-    <input type="text" name="brands" placeholder="Brands" required>
-    <input type="text" name="comfort" placeholder="Comfort Level" required>
-    <input type="text" name="dreamCar" placeholder="Dream Car" required>
-    <input type="text" name="carColor" placeholder="Car Color" required>
-    <input type="text" name="experienceType" placeholder="Experience Type" required>
-    <input type="text" name="locationVibe" placeholder="Location Vibe" required>
-    <input type="text" name="timeline" placeholder="Timeline" required>
-    <input type="text" name="budget" placeholder="Budget" required>
-    <input type="text" name="addOns" placeholder="Add-ons" required>
-    <input type="text" name="contact" placeholder="Preferred Contact Method" required>
-    <input type="text" name="notes" placeholder="Additional Notes" required>
-    <button type="submit">Submit</button>
-</form>
-<script>
-function submitSurvey() {
-    const form = document.querySelector('form');
-    if (form) {
-        form.submit(); // Submit the form instead of showing the thank you screen
-    }
-}
-</script>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Luxury Client Survey</title>
+    <script src="https://apis.google.com/js/api.js"></script>
+    <script>
+        function submitForm(event) {
+            event.preventDefault();
+            var formData = new FormData(event.target);
+            // Replace with your Google Sheets API integration logic
+            // Example: Use fetch to send data to Google Sheets API
+
+            // Show thank you message
+            document.getElementById('thankYou').style.display = 'block';
+        }
+    </script>
+</head>
+<body>
+    <h1>Luxury Client Survey</h1>
+    <form id="surveyForm" onsubmit="submitForm(event)">
+        <label for="name">Name:</label><br>
+        <input type="text" id="name" name="name" required><br>
+        <label for="email">Email:</label><br>
+        <input type="email" id="email" name="email" required><br>
+        <label for="feedback">Feedback:</label><br>
+        <textarea id="feedback" name="feedback" required></textarea><br>
+        <button type="submit">Submit</button>
+    </form>
+    <div id="thankYou" style="display:none;">
+        <h2>Thank You for Your Feedback!</h2>
+    </div>
+</body>
+</html>
